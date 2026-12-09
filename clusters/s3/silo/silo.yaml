@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: silo
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  destination:
+    namespace: silo
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+  source:
+    repoURL: https://github.com/sikalabs/charts.git
+    path: charts/minio-hostpath
+    helm:
+      valuesObject:
+        host: s3.sikademo.com
+        hostConsole: console.s3.sikademo.com
+        image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z-distroless-amd64
+        nodeName: s3
+        storageHostPathPath: /data/minio
+        MINIO_ROOT_USER: admin
+        MINIO_ROOT_PASSWORD: asdfasdf
+        ingressExtraAnnotations:
+          nginx.ingress.kubernetes.io/proxy-body-size: 10G
