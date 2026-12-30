@@ -1,0 +1,30 @@
+image: ghcr.io/sikalabsregistry/uptime-doggo:dev-2026-12-09.0
+ingressHost: uptime.sikademo.com
+uptimeDoggoConfig:
+  meta:
+    version: 1
+
+  server:
+    session_secret: qdtjlndtbg5a2l66qqiokwdn3n2wd4o3
+    metrics:
+      enabled: true
+      token: R9XK_ai5P_oT0i_qP1U
+
+  database:
+    enabled: false
+
+  homepage:
+    redirect_to_status_page: sikademo
+    list_status_pages: true
+
+  monitors:
+    - id: sikademo.com
+      name: # defaults to id if not specified
+      url: https://sikademo.com
+
+  status_pages:
+    - id: sikademo
+      name: Sikademo Status Page
+      sections:
+        - monitors:
+            - sikademo.com
